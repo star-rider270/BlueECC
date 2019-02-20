@@ -13,12 +13,12 @@
     <a title="Classes  Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="index.html"> Docs</a> (89% documented)</p>
+        <p><a href="index.html">CryptorECC Docs</a> (100% documented)</p>
       </div>
     </header>
     <div class="content-wrapper">
       <p id="breadcrumbs">
-        <a href="index.html"> Reference</a>
+        <a href="index.html">CryptorECC Reference</a>
         <img id="carat" src="img/carat.png" />
         Classes  Reference
       </p>
@@ -38,13 +38,32 @@
             </ul>
           </li>
           <li class="nav-group-name">
+            <a href="Extensions.html">Extensions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="Extensions/Data.html">Data</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Extensions/String.html">String</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="Protocols/ECSignable.html">ECSignable</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
             <a href="Structs.html">Structures</a>
             <ul class="nav-group-tasks">
               <li class="nav-group-task">
-                <a href="Structs/ECSignature.html">ECSignature</a>
+                <a href="Structs/ECError.html">ECError</a>
               </li>
               <li class="nav-group-task">
-                <a href="Structs/Plaintext.html">Plaintext</a>
+                <a href="Structs/ECSignature.html">ECSignature</a>
               </li>
             </ul>
           </li>
@@ -73,7 +92,27 @@
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>A class representing an Elliptic curve private key.</p>
+                        <p>A class representing an Elliptic curve private key.<br>
+Supported curves are:  </p>
+
+<ul>
+<li>prime256v1<br></li>
+<li>secp384r1<br></li>
+<li>NID_secp521r1<br>
+You can generate an Elliptic curve Key using OpenSSL:<br>
+<a href="https://wiki.openssl.org/index.php/Command_Line_Elliptic_Curve_Operations#Generating_EC_Keys_and_Parameters">https://wiki.openssl.org/index.php/Command_Line_Elliptic_Curve_Operations#Generating_EC_Keys_and_Parameters</a></li>
+</ul>
+<h3 id='usage-example' class='heading'>Usage Example:</h3>
+<pre class="highlight swift"><code><span class="k">let</span> <span class="nv">pemKey</span> <span class="o">=</span> <span class="s">"""
+-----BEGIN EC PRIVATE KEY-----
+MHcCAQEEIJX+87WJ7Gh19sohyZnhxZeXYNOcuGv4Q+8MLge4UkaZoAoGCCqGSM49
+AwEHoUQDQgAEikc5m6C2xtDWeeAeT18WElO37zvFOz8p4kAlhvgIHN23XIClNESg
+KVmLgSSq2asqiwdrU5YHbcHFkgdABM1SPA==
+-----END EC PRIVATE KEY-----
+"""</span>
+<span class="k">let</span> <span class="nv">privateKey</span> <span class="o">=</span> <span class="k">try</span> <span class="kt">ECPrivateKey</span><span class="p">(</span><span class="nv">key</span><span class="p">:</span> <span class="n">pemKey</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">signature</span> <span class="o">=</span> <span class="s">"Hello world"</span><span class="o">.</span><span class="nf">sign</span><span class="p">(</span><span class="nv">with</span><span class="p">:</span> <span class="n">privateKey</span><span class="p">)</span>
+</code></pre>
 
                         <a href="Classes/ECPrivateKey.html" class="slightly-smaller">See more</a>
                       </div>
@@ -105,7 +144,28 @@
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>A class representing an elliptic curve public key.</p>
+                        <p>A class representing an elliptic curve public key.
+Supported curves are:  </p>
+
+<ul>
+<li>prime256v1<br></li>
+<li>secp384r1<br></li>
+<li>NID_secp521r1<br>
+You can generate an Elliptic curve Key using OpenSSL:<br>
+<a href="https://wiki.openssl.org/index.php/Command_Line_Elliptic_Curve_Operations#Generating_EC_Keys_and_Parameters">https://wiki.openssl.org/index.php/Command_Line_Elliptic_Curve_Operations#Generating_EC_Keys_and_Parameters</a><br></li>
+</ul>
+<h3 id='usage-example' class='heading'>Usage Example:</h3>
+<pre class="highlight swift"><code><span class="k">let</span> <span class="nv">pemKey</span> <span class="o">=</span> <span class="s">"""
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEikc5m6C2xtDWeeAeT18WElO37zvF
+Oz8p4kAlhvgIHN23XIClNESgKVmLgSSq2asqiwdrU5YHbcHFkgdABM1SPA==
+-----END PUBLIC KEY-----
+"""</span>
+<span class="k">let</span> <span class="nv">publicKey</span> <span class="o">=</span> <span class="k">try</span> <span class="kt">ECPublicKey</span><span class="p">(</span><span class="nv">key</span><span class="p">:</span> <span class="n">pemKey</span><span class="p">)</span>
+<span class="k">let</span> <span class="nv">base64Sig</span> <span class="o">=</span> <span class="s">"MEYCIQCvgBLn+tQoBDBR3D2G3485GloYGNxuk6PqR4qjr5GDqAIhAKNvsqvesVBD/MLub/KAyzLLNGtUZyQDxYZj/4vmHwWF"</span>
+<span class="k">let</span> <span class="nv">signature</span> <span class="o">=</span> <span class="k">try</span> <span class="kt">ECSignature</span><span class="p">(</span><span class="nv">asn1</span><span class="p">:</span> <span class="kt">Data</span><span class="p">(</span><span class="nv">base64Encoded</span><span class="p">:</span> <span class="n">base64Sig</span><span class="p">))</span> 
+<span class="k">let</span> <span class="nv">verified</span> <span class="o">=</span> <span class="n">signature</span><span class="o">.</span><span class="nf">verify</span><span class="p">(</span><span class="nv">plaintext</span><span class="p">:</span> <span class="s">"Hello world"</span><span class="p">,</span> <span class="nv">using</span><span class="p">:</span> <span class="n">publicKey</span><span class="p">)</span>
+</code></pre>
 
                         <a href="Classes/ECPublicKey.html" class="slightly-smaller">See more</a>
                       </div>
@@ -125,7 +185,7 @@
           </section>
         </section>
         <section id="footer">
-          <p>&copy; 2019 <a class="link" href="" target="_blank" rel="external"></a>. All rights reserved. (Last updated: 2019-02-19)</p>
+          <p>&copy; 2019 <a class="link" href="https://github.com/IBM-Swift/BlueECC" target="_blank" rel="external">IBM</a>. All rights reserved. (Last updated: 2019-02-20)</p>
           <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external">jazzy ♪♫ v0.9.1</a>, a <a class="link" href="http://realm.io" target="_blank" rel="external">Realm</a> project.</p>
         </section>
       </article>

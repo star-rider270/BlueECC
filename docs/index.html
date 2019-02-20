@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>  Reference</title>
+    <title>CryptorECC  Reference</title>
     <link rel="stylesheet" type="text/css" href="css/jazzy.css" />
     <link rel="stylesheet" type="text/css" href="css/highlight.css" />
     <meta charset='utf-8'>
@@ -10,17 +10,17 @@
     
   </head>
   <body>
-    <a title="  Reference"></a>
+    <a title="CryptorECC  Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="index.html"> Docs</a> (89% documented)</p>
+        <p><a href="index.html">CryptorECC Docs</a> (100% documented)</p>
       </div>
     </header>
     <div class="content-wrapper">
       <p id="breadcrumbs">
-        <a href="index.html"> Reference</a>
+        <a href="index.html">CryptorECC Reference</a>
         <img id="carat" src="img/carat.png" />
-          Reference
+        CryptorECC  Reference
       </p>
     </div>
     <div class="content-wrapper">
@@ -38,13 +38,32 @@
             </ul>
           </li>
           <li class="nav-group-name">
+            <a href="Extensions.html">Extensions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="Extensions/Data.html">Data</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="Extensions/String.html">String</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="Protocols/ECSignable.html">ECSignable</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
             <a href="Structs.html">Structures</a>
             <ul class="nav-group-tasks">
               <li class="nav-group-task">
-                <a href="Structs/ECSignature.html">ECSignature</a>
+                <a href="Structs/ECError.html">ECError</a>
               </li>
               <li class="nav-group-task">
-                <a href="Structs/Plaintext.html">Plaintext</a>
+                <a href="Structs/ECSignature.html">ECSignature</a>
               </li>
             </ul>
           </li>
@@ -91,60 +110,79 @@
 <pre class="highlight swift"><code><span class="kd">import</span> <span class="kt">CryptorECC</span>
 </code></pre>
 <h2 id='api-documentation' class='heading'>API Documentation</h2>
-<h4 id='elliptic-curve-public-and-private-key' class='heading'>Elliptic curve public and private key</h4>
+<h4 id='elliptic-curve-private-key' class='heading'>Elliptic curve private key</h4>
 
-<p>First, generate your <code>p-256</code> EC private key either as a <code>.p8</code> file through apple <a href="https://developer.apple.com/account/ios/authkey/">authkey</a>:</p>
-<pre class="highlight swift"><code><span class="o">-----</span><span class="kt">BEGIN</span> <span class="kt">PRIVATE</span> <span class="kt">KEY</span><span class="o">-----</span>
-<span class="kt">MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQglf7ztYnsaHX2yiHJ</span>
-<span class="n">meHFl5dg05y4a</span><span class="o">/</span><span class="n">hD7wwuB7hSRpmhRANCAASKRzmboLbG0NZ54B5PXxYSU7fvO8U7</span>
-<span class="kt">PyniQCWG</span><span class="o">+</span><span class="kt">Agc3bdcgKU0RKApWYuBJKrZqyqLB2tTlgdtwcWSB0AEzVI8</span>
-<span class="o">-----</span><span class="kt">END</span> <span class="kt">PRIVATE</span> <span class="kt">KEY</span><span class="o">-----</span>
+<p>Generate your Elliptic curve private key using a third party provider:</p>
+
+<p>You can generate a <code>p-256</code> private key as a <code>.p8</code> file for Apple services from <a href="https://developer.apple.com/account/ios/authkey/">https://developer.apple.com/account/ios/authkey</a>. This will produce a key that should be formatted as follows:</p>
+<pre class="highlight swift"><code><span class="k">let</span> <span class="nv">p8PrivateKey</span> <span class="o">=</span> 
+<span class="s">"""
+-----BEGIN PRIVATE KEY-----
+MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQglf7ztYnsaHX2yiHJ
+meHFl5dg05y4a/hD7wwuB7hSRpmhRANCAASKRzmboLbG0NZ54B5PXxYSU7fvO8U7
+PyniQCWG+Agc3bdcgKU0RKApWYuBJKrZqyqLB2tTlgdtwcWSB0AEzVI8
+-----END PRIVATE KEY-----
+"""</span>
 </code></pre>
 
-<p>Alternatively, use OpenSSL to generate a <code>.pem</code> file:</p>
+<p>Alternatively, you can use OpenSSL <a href="https://wiki.openssl.org/index.php/Command_Line_Elliptic_Curve_Operations">Command Line Elliptic Curve Operations</a>.<br>
+OpenSSL can be installed via brew:</p>
+<pre class="highlight plaintext"><code>$ brew install openssl
+</code></pre>
+
+<p>The following commands generate private keys for the three supported curves as <code>.pem</code> files:</p>
 <pre class="highlight plaintext"><code>// p-256
-openssl ecparam -name prime256v1 -genkey -noout -out key.pem
+$ openssl ecparam -name prime256v1 -genkey -noout -out key.pem
 // p-384
-openssl ecparam -name secp384r1 -genkey -noout -out key.pem
+$ openssl ecparam -name secp384r1 -genkey -noout -out key.pem
 // p-521
-openssl ecparam -name secp521r1 -genkey -noout -out key.pem
+$ openssl ecparam -name secp521r1 -genkey -noout -out key.pem
 </code></pre>
-<pre class="highlight plaintext"><code>-----BEGIN EC PRIVATE KEY-----
+
+<p>These keys will be formatted as follows:</p>
+<pre class="highlight swift"><code><span class="k">let</span> <span class="nv">pemPrivateKey</span> <span class="o">=</span> 
+<span class="s">"""
+-----BEGIN EC PRIVATE KEY-----
 MHcCAQEEIJX+87WJ7Gh19sohyZnhxZeXYNOcuGv4Q+8MLge4UkaZoAoGCCqGSM49
 AwEHoUQDQgAEikc5m6C2xtDWeeAeT18WElO37zvFOz8p4kAlhvgIHN23XIClNESg
 KVmLgSSq2asqiwdrU5YHbcHFkgdABM1SPA==
 -----END EC PRIVATE KEY-----
+"""</span>
 </code></pre>
 
-<p>Use openSSL to generate an EC public key <code>.pem</code> file from any EC private key:</p>
-<pre class="highlight plaintext"><code>openssl ec -in key.pem -pubout -out public.pem
+<p>The key can then be used to initialize an <code><a href="Classes/ECPrivateKey.html">ECPrivateKey</a></code> instance:</p>
+<pre class="highlight swift"><code><span class="k">let</span> <span class="nv">ecdsaPrivateKey</span> <span class="o">=</span> <span class="k">try</span> <span class="kt">ECPrivateKey</span><span class="p">(</span><span class="nv">key</span><span class="p">:</span> <span class="n">pemPrivateKey</span><span class="p">)</span>
 </code></pre>
-<pre class="highlight plaintext"><code>-----BEGIN PUBLIC KEY-----
+<h4 id='elliptic-curve-public-key' class='heading'>Elliptic curve public  key</h4>
+
+<p>Use OpenSSL to generate an EC public key <code>.pem</code> file from any of the above EC private key files:</p>
+<pre class="highlight plaintext"><code>$ openssl ec -in key.pem -pubout -out public.pem
+</code></pre>
+
+<p>This will produce a public key formatted as follows:</p>
+<pre class="highlight swift"><code><span class="k">let</span> <span class="nv">pemPublicKey</span> <span class="o">=</span> 
+<span class="s">"""
+-----BEGIN PUBLIC KEY-----
 MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEikc5m6C2xtDWeeAeT18WElO37zvF
 Oz8p4kAlhvgIHN23XIClNESgKVmLgSSq2asqiwdrU5YHbcHFkgdABM1SPA==
 -----END PUBLIC KEY-----
+"""</span>
 </code></pre>
 
-<p>Then create your <code><a href="Classes/ECPublicKey.html">ECPublicKey</a></code> and <code><a href="Classes/ECPrivateKey.html">ECPrivateKey</a></code>:</p>
-<pre class="highlight swift"><code><span class="k">guard</span> <span class="k">let</span> <span class="nv">ecdsaPrivateKey</span> <span class="o">=</span> <span class="kt">ECPrivateKey</span><span class="p">(</span><span class="nv">pemKey</span><span class="p">:</span> <span class="n">ecPrivateKey</span><span class="p">)</span> <span class="k">else</span> <span class="p">{</span>
-    <span class="nf">print</span><span class="p">(</span><span class="s">"Private Key creation failed"</span><span class="p">)</span>
-    <span class="k">return</span>
-<span class="p">}</span>
-<span class="k">guard</span> <span class="k">let</span> <span class="nv">ecdsaPublicKey</span> <span class="o">=</span> <span class="kt">ECPublicKey</span><span class="p">(</span><span class="nv">pemKey</span><span class="p">:</span> <span class="n">ecPublicKey</span><span class="p">)</span> <span class="k">else</span> <span class="p">{</span>
-    <span class="nf">print</span><span class="p">(</span><span class="s">"Public Key creation failed"</span><span class="p">)</span>
-    <span class="k">return</span>
-<span class="p">}</span>
+<p>These keys can then be used to initialize an <code><a href="Classes/ECPrivateKey.html">ECPrivateKey</a></code> instance:</p>
+<pre class="highlight swift"><code><span class="k">let</span> <span class="nv">ecdsaPublicKey</span> <span class="o">=</span> <span class="k">try</span> <span class="kt">ECPublicKey</span><span class="p">(</span><span class="nv">key</span><span class="p">:</span> <span class="n">pemPublicKey</span><span class="p">)</span>
 </code></pre>
-<h4 id='signing-the-plaintext' class='heading'>Signing the Plaintext</h4>
+<h4 id='signing-string-or-data' class='heading'>Signing String or Data</h4>
 
-<p>Initialise a plaintext object that you wish to sign:</p>
-<pre class="highlight swift"><code><span class="k">guard</span> <span class="k">let</span> <span class="nv">message</span> <span class="o">=</span> <span class="kt">Plaintext</span><span class="p">(</span><span class="nv">string</span><span class="p">:</span> <span class="s">"Hello World"</span><span class="p">)</span> <span class="k">else</span> <span class="p">{</span>
-    <span class="nf">print</span><span class="p">(</span><span class="s">"failed to create plaintext"</span><span class="p">)</span>
+<p>BlueECC extends <code>String</code> and <code>Data</code> to be <code><a href="Protocols/ECSignable.html">ECSignable</a></code>:</p>
+<pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">protocol</span> <span class="kt">ECSignable</span> <span class="p">{</span>
+    <span class="kd">func</span> <span class="nf">sign</span><span class="p">(</span><span class="nv">with</span><span class="p">:</span> <span class="kt">ECPrivateKey</span><span class="p">)</span> <span class="k">throws</span> <span class="o">-&gt;</span> <span class="kt">ECSignature</span>
 <span class="p">}</span>
 </code></pre>
 
-<p>Sign the plaintext using the private key:</p>
-<pre class="highlight swift"><code><span class="k">let</span> <span class="nv">signature</span> <span class="o">=</span> <span class="n">message</span><span class="o">.</span><span class="nf">signUsing</span><span class="p">(</span><span class="nv">ecPrivateKey</span><span class="p">:</span> <span class="n">ecdsaPrivateKey</span><span class="p">)</span>
+<p>This lets you sign your plaintext using an EC private key:</p>
+<pre class="highlight swift"><code><span class="k">let</span> <span class="nv">message</span> <span class="o">=</span> <span class="s">"hello world"</span>
+<span class="k">let</span> <span class="nv">signature</span> <span class="o">=</span> <span class="k">try</span> <span class="n">message</span><span class="o">.</span><span class="nf">sign</span><span class="p">(</span><span class="nv">with</span><span class="p">:</span> <span class="n">ecdsaPrivateKey</span><span class="p">)</span>
 </code></pre>
 <h4 id='verifying-the-signature' class='heading'>Verifying the signature</h4>
 
@@ -166,7 +204,7 @@ Oz8p4kAlhvgIHN23XIClNESgKVmLgSSq2asqiwdrU5YHbcHFkgdABM1SPA==
           </section>
         </section>
         <section id="footer">
-          <p>&copy; 2019 <a class="link" href="" target="_blank" rel="external"></a>. All rights reserved. (Last updated: 2019-02-19)</p>
+          <p>&copy; 2019 <a class="link" href="https://github.com/IBM-Swift/BlueECC" target="_blank" rel="external">IBM</a>. All rights reserved. (Last updated: 2019-02-20)</p>
           <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external">jazzy ♪♫ v0.9.1</a>, a <a class="link" href="http://realm.io" target="_blank" rel="external">Realm</a> project.</p>
         </section>
       </article>

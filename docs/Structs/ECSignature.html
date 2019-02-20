@@ -14,12 +14,12 @@
     <a title="ECSignature Structure Reference"></a>
     <header>
       <div class="content-wrapper">
-        <p><a href="../index.html"> Docs</a> (89% documented)</p>
+        <p><a href="../index.html">CryptorECC Docs</a> (100% documented)</p>
       </div>
     </header>
     <div class="content-wrapper">
       <p id="breadcrumbs">
-        <a href="../index.html"> Reference</a>
+        <a href="../index.html">CryptorECC Reference</a>
         <img id="carat" src="../img/carat.png" />
         ECSignature Structure Reference
       </p>
@@ -39,13 +39,32 @@
             </ul>
           </li>
           <li class="nav-group-name">
+            <a href="../Extensions.html">Extensions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Extensions/Data.html">Data</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../Extensions/String.html">String</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../Protocols/ECSignable.html">ECSignable</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
             <a href="../Structs.html">Structures</a>
             <ul class="nav-group-tasks">
               <li class="nav-group-task">
-                <a href="../Structs/ECSignature.html">ECSignature</a>
+                <a href="../Structs/ECError.html">ECError</a>
               </li>
               <li class="nav-group-task">
-                <a href="../Structs/Plaintext.html">Plaintext</a>
+                <a href="../Structs/ECSignature.html">ECSignature</a>
               </li>
             </ul>
           </li>
@@ -62,11 +81,18 @@
                 </div>
               </div>
             <p>The signature produced by applying Elliptic Curve Digital Signature Algorithm
-to some <code><a href="../Structs/Plaintext.html">Plaintext</a></code> data. It consist of two binary unsigned ints r and s.</p>
+to some <code>Plaintext</code> data. It consist of two binary unsigned ints r and s.</p>
 
           </section>
           <section class="section task-group-section">
             <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Signature%20Values"></a>
+                <a name="//apple_ref/swift/Section/Signature Values" class="dashAnchor"></a>
+                <a href="#/Signature%20Values">
+                  <h3 class="section-name">Signature Values</h3>
+                </a>
+              </div>
               <ul>
                 <li class="item">
                   <div>
@@ -151,12 +177,23 @@ Will be 32 bytes of data for SHA256, 48 bytes for SHA384 or 66 bytes for SHA 512
                     </section>
                   </div>
                 </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Initializers"></a>
+                <a name="//apple_ref/swift/Section/Initializers" class="dashAnchor"></a>
+                <a href="#/Initializers">
+                  <h3 class="section-name">Initializers</h3>
+                </a>
+              </div>
+              <ul>
                 <li class="item">
                   <div>
                     <code>
-                    <a name="/s:10CryptorECC11ECSignatureV1r1sACSg10Foundation4DataV_AItcfc"></a>
+                    <a name="/s:10CryptorECC11ECSignatureV1r1sAC10Foundation4DataV_AHtKcfc"></a>
                     <a name="//apple_ref/swift/Method/init(r:s:)" class="dashAnchor"></a>
-                    <a class="token" href="#/s:10CryptorECC11ECSignatureV1r1sACSg10Foundation4DataV_AItcfc">init(r:s:)</a>
+                    <a class="token" href="#/s:10CryptorECC11ECSignatureV1r1sAC10Foundation4DataV_AHtKcfc">init(r:s:)</a>
                     </code>
                   </div>
                   <div class="height-container">
@@ -164,14 +201,15 @@ Will be 32 bytes of data for SHA256, 48 bytes for SHA384 or 66 bytes for SHA 512
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Initialise an ECSignature by providing the r and s values.</p>
+                        <p>Initialize an ECSignature by providing the r and s values.<br>
+These must be the same length and either 32, 48 or 66 bytes (Depending on the curve used).</p>
 
                       </div>
                       <div class="declaration">
                         <h4>Declaration</h4>
                         <div class="language">
                           <p class="aside-title">Swift</p>
-                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="nf">init</span><span class="p">?(</span><span class="nv">r</span><span class="p">:</span> <span class="kt">Data</span><span class="p">,</span> <span class="nv">s</span><span class="p">:</span> <span class="kt">Data</span><span class="p">)</span></code></pre>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="nf">init</span><span class="p">(</span><span class="nv">r</span><span class="p">:</span> <span class="kt">Data</span><span class="p">,</span> <span class="nv">s</span><span class="p">:</span> <span class="kt">Data</span><span class="p">)</span> <span class="k">throws</span></code></pre>
 
                         </div>
                       </div>
@@ -216,9 +254,9 @@ Will be 32 bytes of data for SHA256, 48 bytes for SHA384 or 66 bytes for SHA 512
                 <li class="item">
                   <div>
                     <code>
-                    <a name="/s:10CryptorECC11ECSignatureV4asn1ACSg10Foundation4DataV_tcfc"></a>
+                    <a name="/s:10CryptorECC11ECSignatureV4asn1AC10Foundation4DataV_tKcfc"></a>
                     <a name="//apple_ref/swift/Method/init(asn1:)" class="dashAnchor"></a>
-                    <a class="token" href="#/s:10CryptorECC11ECSignatureV4asn1ACSg10Foundation4DataV_tcfc">init(asn1:)</a>
+                    <a class="token" href="#/s:10CryptorECC11ECSignatureV4asn1AC10Foundation4DataV_tKcfc">init(asn1:)</a>
                     </code>
                   </div>
                   <div class="height-container">
@@ -233,7 +271,7 @@ Will be 32 bytes of data for SHA256, 48 bytes for SHA384 or 66 bytes for SHA 512
                         <h4>Declaration</h4>
                         <div class="language">
                           <p class="aside-title">Swift</p>
-                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="nf">init</span><span class="p">?(</span><span class="nv">asn1</span><span class="p">:</span> <span class="kt">Data</span><span class="p">)</span></code></pre>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="nf">init</span><span class="p">(</span><span class="nv">asn1</span><span class="p">:</span> <span class="kt">Data</span><span class="p">)</span> <span class="k">throws</span></code></pre>
 
                         </div>
                       </div>
@@ -263,12 +301,23 @@ Will be 32 bytes of data for SHA256, 48 bytes for SHA384 or 66 bytes for SHA 512
                     </section>
                   </div>
                 </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Verify%20Signature"></a>
+                <a name="//apple_ref/swift/Section/Verify Signature" class="dashAnchor"></a>
+                <a href="#/Verify%20Signature">
+                  <h3 class="section-name">Verify Signature</h3>
+                </a>
+              </div>
+              <ul>
                 <li class="item">
                   <div>
                     <code>
-                    <a name="/s:10CryptorECC11ECSignatureV6verify9plaintext5usingSbAA9PlaintextV_AA11ECPublicKeyCtF"></a>
+                    <a name="/s:10CryptorECC11ECSignatureV6verify9plaintext5usingSbSS_AA11ECPublicKeyCtF"></a>
                     <a name="//apple_ref/swift/Method/verify(plaintext:using:)" class="dashAnchor"></a>
-                    <a class="token" href="#/s:10CryptorECC11ECSignatureV6verify9plaintext5usingSbAA9PlaintextV_AA11ECPublicKeyCtF">verify(plaintext:using:)</a>
+                    <a class="token" href="#/s:10CryptorECC11ECSignatureV6verify9plaintext5usingSbSS_AA11ECPublicKeyCtF">verify(plaintext:using:)</a>
                     </code>
                   </div>
                   <div class="height-container">
@@ -276,14 +325,14 @@ Will be 32 bytes of data for SHA256, 48 bytes for SHA384 or 66 bytes for SHA 512
                     <section class="section">
                       <div class="pointer"></div>
                       <div class="abstract">
-                        <p>Verify the signature using the given public key.</p>
+                        <p>Verify the signature for a given String using the provided public key.</p>
 
                       </div>
                       <div class="declaration">
                         <h4>Declaration</h4>
                         <div class="language">
                           <p class="aside-title">Swift</p>
-                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">verify</span><span class="p">(</span><span class="nv">plaintext</span><span class="p">:</span> <span class="kt"><a href="../Structs/Plaintext.html">Plaintext</a></span><span class="p">,</span> <span class="n">using</span> <span class="nv">ecPublicKey</span><span class="p">:</span> <span class="kt"><a href="../Classes/ECPublicKey.html">ECPublicKey</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Bool</span></code></pre>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">verify</span><span class="p">(</span><span class="nv">plaintext</span><span class="p">:</span> <span class="kt">String</span><span class="p">,</span> <span class="n">using</span> <span class="nv">ecPublicKey</span><span class="p">:</span> <span class="kt"><a href="../Classes/ECPublicKey.html">ECPublicKey</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Bool</span></code></pre>
 
                         </div>
                       </div>
@@ -299,7 +348,7 @@ Will be 32 bytes of data for SHA256, 48 bytes for SHA384 or 66 bytes for SHA 512
                               </td>
                               <td>
                                 <div>
-                                  <p>The r and s values of the signature encoded as an ASN1 sequence.</p>
+                                  <p>The String that was originally signed to produce the signature.</p>
                                 </div>
                               </td>
                             </tr>
@@ -308,7 +357,57 @@ Will be 32 bytes of data for SHA256, 48 bytes for SHA384 or 66 bytes for SHA 512
                       </div>
                       <div>
                         <h4>Return Value</h4>
-                        <p>true if the plaintext is valid for the provided signature. false otherwise.</p>
+                        <p>true if the plaintext is valid for the provided signature. Otherwise it returns false.</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:10CryptorECC11ECSignatureV6verify9plaintext5usingSb10Foundation4DataV_AA11ECPublicKeyCtF"></a>
+                    <a name="//apple_ref/swift/Method/verify(plaintext:using:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:10CryptorECC11ECSignatureV6verify9plaintext5usingSb10Foundation4DataV_AA11ECPublicKeyCtF">verify(plaintext:using:)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Verify the signature for the given Data using the provided public key.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">verify</span><span class="p">(</span><span class="nv">plaintext</span><span class="p">:</span> <span class="kt">Data</span><span class="p">,</span> <span class="n">using</span> <span class="nv">ecPublicKey</span><span class="p">:</span> <span class="kt"><a href="../Classes/ECPublicKey.html">ECPublicKey</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Bool</span></code></pre>
+
+                        </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>plaintext</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>The Data that was originally signed to produce the signature.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>true if the plaintext is valid for the provided signature. Otherwise it returns false.</p>
                       </div>
                     </section>
                   </div>
@@ -318,7 +417,7 @@ Will be 32 bytes of data for SHA256, 48 bytes for SHA384 or 66 bytes for SHA 512
           </section>
         </section>
         <section id="footer">
-          <p>&copy; 2019 <a class="link" href="" target="_blank" rel="external"></a>. All rights reserved. (Last updated: 2019-02-19)</p>
+          <p>&copy; 2019 <a class="link" href="https://github.com/IBM-Swift/BlueECC" target="_blank" rel="external">IBM</a>. All rights reserved. (Last updated: 2019-02-20)</p>
           <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external">jazzy ♪♫ v0.9.1</a>, a <a class="link" href="http://realm.io" target="_blank" rel="external">Realm</a> project.</p>
         </section>
       </article>
